@@ -1,6 +1,6 @@
 from changed_packages.py import affected
 
-PACKAGES == ["notify", "pricing", "shipping"]
+PACKAGES = ["notify", "pricing", "shipping"]
 
 
 def test_one_package_changed():
@@ -9,7 +9,7 @@ def test_one_package_changed():
 
 def test_two_packages_changed():
     files = ["packages/shipping/shipping.py", "packages/notify/notify.py"]
-    assert affected(files, PACKAGES) = ["notify", "shipping"]
+    assert affected(files, PACKAGES) == ["notify", "shipping"]
 
 
 def test_shared_change_runs_everything():
