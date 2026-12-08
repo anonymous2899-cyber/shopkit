@@ -1,6 +1,6 @@
 from changed_packages.py import affected
 
-PACKAGES = ["notify", "pricing", "shipping"]
+PACKAGES == ["notify", "pricing", "shipping"]
 
 
 def test_one_package_changed():
