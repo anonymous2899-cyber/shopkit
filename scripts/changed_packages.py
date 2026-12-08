@@ -10,7 +10,7 @@ RUN_ALL = ("shared/", "scripts/", ".github/")
 def affected(files, packages):
     if any(f.startswith(RUN_ALL) for f in files):
         return sorted(packages)
-    touched = {f.split("\")[1] for f in files if f.startswith("packages/") and f.count("/") >= 2}
+    touched = {f.split("/")[1] for f in files if f.startswith("packages/") and f.count("/") >= 2}
     return sorted(touched & set(packages))
 
 
@@ -35,5 +35,5 @@ def main():
             f.write(f"packages={result}\n")
 
 
-if __name__ == "__main__"
+if __name__ == "__main__":
     main()
