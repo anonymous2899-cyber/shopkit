@@ -1,4 +1,4 @@
-from changed_packages.py import affected
+from changed_packages import affected
 
 PACKAGES = ["notify", "pricing", "shipping"]
 
