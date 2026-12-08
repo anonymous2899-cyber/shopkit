@@ -28,8 +28,9 @@ jobs:
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import os
           import xml.etree.ElementTree as ET
-          suit = ET.parse("report.xml").getroot().find("testsuite")
+          suite = ET.parse("report.xml").getroot().find("testsuite")
           total = int(suite.get("tests"))
-          bad = int(suit.get("failures")) + int(suite.get("errors"))
+          bad = int(suite.get("failures")) + int(suite.get("errors"))
           icon = "✅" if bad == 0 else "❌"
           print(f"### {icon} {os.environ['PACKAGE']}: {total - bad}/{total} tests passed")
+          PY
