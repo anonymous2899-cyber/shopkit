@@ -1,0 +1,35 @@
+name: Package tests
+
+on:
+  workflow_call:
+    inputs:
+      package:
+        description: Folder name under packages/
+        required: true
+        type: string
+
+jobs:
+  pytest:
+    name: pytest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-python-tests
+      - name: Run tests
+        run: python -m pytest -q --junitxml=report.xml
+      - name: Write job summary
+        if: always()
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import os
+          import xml.etree.ElementTree as ET
+          suit = ET.parse("report.xml").getroot().find("testsuite")
+          total = int(suite.get("tests"))
+          bad = int(suit.get("failures")) + int(suite.get("errors"))
+          icon = "✅" if bad == 0 else "❌"
+          print(f"### {icon} {os.environ['PACKAGE']}: {total - bad}/{total} tests passed")
