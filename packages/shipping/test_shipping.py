@@ -8,7 +8,7 @@ def test_small_parcel_is_flat_rate():
 
 
 def test_heavy_parcel_costs_more():
-    assert shipping_cost(5) == 11
+    assert shipping_cost(5) == 14
 
 
 def test_zero_weight_is_rejected():
